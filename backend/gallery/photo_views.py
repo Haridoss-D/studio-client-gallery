@@ -1,13 +1,12 @@
 import logging
 
-import cloudinary
 import cloudinary.uploader
 from django.shortcuts import get_object_or_404
 from rest_framework.decorators import api_view, parser_classes
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.response import Response
 
-from .cloud import signed_url
+from .cloud import active_storage, credentials_for, photo_url, signed_url
 from .models import Gallery, Photo
 
 logger = logging.getLogger(__name__)
@@ -31,8 +30,8 @@ def photo_json(photo):
     return {
         "id": photo.id,
         "filename": photo.filename,
-        "thumbnail": signed_url(photo.public_id, 600),
-        "preview": signed_url(photo.public_id, 2000),
+        "thumbnail": photo_url(photo, 600),
+        "preview": photo_url(photo, 2000),
         "uploaded_at": photo.uploaded_at,
     }
 
@@ -52,7 +51,10 @@ def gallery_photos(request, gallery_id):
         return Response({"detail": "Only JPG, PNG or WebP photos are allowed."}, status=400)
     if file.size > MAX_MB * 1024 * 1024:
         return Response({"detail": f"Each photo must be under {MAX_MB} MB."}, status=400)
-    if not cloudinary.config().cloud_name:
+
+    storage = active_storage()  # None = the first Cloudinary account
+    creds = credentials_for(storage.id if storage else None)
+    if not creds["cloud_name"]:
         return Response({"detail": "Cloudinary is not set up. Check the CLOUDINARY values in backend/.env."}, status=500)
 
     try:
@@ -62,16 +64,24 @@ def gallery_photos(request, gallery_id):
             folder=f"studioframe/gallery-{gallery.id}",
             use_filename=False,
             unique_filename=True,
+            **creds,
         )
-    except Exception:
+    except Exception as error:
         logger.exception("Cloudinary upload failed")
+        text = str(error).lower()
+        if "limit" in text or "quota" in text or "exceed" in text:
+            return Response(
+                {"detail": "This Cloudinary account looks full. Add another storage account on the Dashboard and make it active."},
+                status=507,
+            )
         return Response({"detail": "The upload to Cloudinary failed. Please try again."}, status=502)
 
     photo = Photo.objects.create(
         gallery=gallery,
+        storage=storage,
         public_id=result["public_id"],
         image_url=result["secure_url"],
-        thumbnail_url=signed_url(result["public_id"], 600),
+        thumbnail_url=signed_url(result["public_id"], 600, creds=creds),
         filename=file.name[:255],
     )
     return Response(photo_json(photo), status=201)

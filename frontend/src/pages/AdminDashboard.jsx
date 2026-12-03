@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import StoragePanel from "../components/StoragePanel";
 import useLoad from "../hooks/useLoad";
 import { getDashboard } from "../services/galleryApi";
 import { statusClass, statusLabel } from "./Galleries";
@@ -54,6 +55,8 @@ export default function AdminDashboard() {
               </table>
             </div>
           )}
+
+          <StoragePanel />
         </>
       )}
     </>

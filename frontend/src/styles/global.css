@@ -1,15 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap");
 
 :root {
   --bg: #f7f5f1;
   --ink: #1c1a17;
   --muted: #6b665e;
-  --gold: #c9a96e;
-  --dark: #141414;
-  --dark-2: #1d1d1d;
-  --line: rgba(255, 255, 255, 0.1);
+  --gold: #f9a61a; /* High Click Studio orange from the logo */
+  --gold-hover: #fbb94a;
+  --dark: #0f0f0f;
+  --dark-2: #1a1a1a;
+  --line: rgba(28, 26, 23, 0.1);
+  --line-strong: rgba(28, 26, 23, 0.14);
+  --card: #ffffff;
+  --sidebar-bg: #ffffff;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-brand: "Montserrat", "Inter", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,31 +33,38 @@ button, input, select, textarea { font: inherit; }
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-block;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: transparent;
   color: inherit;
   padding: 10px 18px;
   border-radius: 10px;
   cursor: pointer;
   font-size: 0.9rem;
-  transition: background 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
-.btn:hover { background: rgba(255, 255, 255, 0.08); }
-.btn-gold { background: var(--gold); border-color: var(--gold); color: #000; font-weight: 500; }
-.btn-gold:hover { background: #d8bb85; }
+.btn:hover { background: rgba(28, 26, 23, 0.05); }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: #000; font-weight: 600; }
+.btn-gold:hover { background: var(--gold-hover); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* ---------- Admin shell ---------- */
-.admin { min-height: 100vh; display: flex; background: var(--dark); color: #f2efe9; }
+/* ---------- Admin shell (light theme) ---------- */
+.admin {
+  min-height: 100vh;
+  display: flex;
+  background: var(--bg);
+  color: var(--ink);
+}
 
 .sidebar {
   width: 250px;
   flex-shrink: 0;
+  background: var(--sidebar-bg);
   border-right: 1px solid var(--line);
   padding: 28px 20px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  box-shadow: 1px 0 0 rgba(0,0,0,0.03);
 }
 .brand { font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 28px; }
 
@@ -60,53 +72,87 @@ button, input, select, textarea { font: inherit; }
   display: block;
   padding: 10px 14px;
   border-radius: 8px;
-  color: rgba(242, 239, 233, 0.6);
+  color: var(--muted);
   font-size: 0.92rem;
   transition: color 0.2s, background 0.2s;
 }
-.nav-link:hover { color: #fff; }
-.nav-link.active { background: rgba(255, 255, 255, 0.08); color: var(--gold); }
+.nav-link:hover {
+  color: var(--ink);
+  background: rgba(249, 166, 26, 0.08);
+}
+.nav-link.active {
+  background: rgba(249, 166, 26, 0.14);
+  color: #b36b00;
+  font-weight: 600;
+}
 button.nav-link { background: none; border: 0; text-align: left; cursor: pointer; }
-.sidebar .logout { margin-top: auto; }
+.sidebar .logout { margin-top: auto; color: var(--muted); }
+.sidebar .logout:hover { color: #c0392b; background: rgba(192, 57, 43, 0.06); }
 
 .admin-main { flex: 1; min-width: 0; padding: 40px; }
-.page-title { font-size: 2.6rem; margin-bottom: 28px; }
-.section-title { font-size: 1.8rem; margin: 40px 0 16px; }
+.page-title { font-size: 2.6rem; margin-bottom: 28px; color: var(--ink); }
+.section-title { font-size: 1.8rem; margin: 40px 0 16px; color: var(--ink); }
 
 /* ---------- Dashboard ---------- */
 .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-.stat-card { border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: var(--dark-2); }
-.stat-label { color: rgba(242, 239, 233, 0.55); font-size: 0.85rem; }
-.stat-value { font-family: var(--font-serif); font-size: 3rem; line-height: 1.1; margin-top: 6px; }
+.stat-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.stat-label { color: var(--muted); font-size: 0.85rem; }
+.stat-value { font-family: var(--font-serif); font-size: 3rem; line-height: 1.1; margin-top: 6px; color: var(--ink); }
 
 .empty {
-  border: 1px dashed var(--line);
+  border: 1px dashed var(--line-strong);
   border-radius: 16px;
   padding: 48px 24px;
   text-align: center;
-  color: rgba(242, 239, 233, 0.6);
+  color: var(--muted);
+  background: var(--card);
 }
 .empty .btn { margin-top: 16px; }
 
-/* ---------- Login ---------- */
-.login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--dark); color: #f2efe9; }
-.login-card { width: 100%; max-width: 380px; }
+/* ---------- Login (light) ---------- */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
 .login-card h1 { font-size: 3.2rem; line-height: 1; margin-bottom: 8px; }
-.login-card p { color: rgba(242, 239, 233, 0.55); margin-bottom: 28px; }
-.field { display: block; margin-bottom: 16px; font-size: 0.85rem; color: rgba(242, 239, 233, 0.6); }
+.login-card p { color: var(--muted); margin-bottom: 28px; }
+.field { display: block; margin-bottom: 16px; font-size: 0.85rem; color: var(--muted); }
 .field input {
   display: block;
   width: 100%;
   margin-top: 6px;
   padding: 12px 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--line);
+  background: #fff;
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
-  color: #fff;
+  color: var(--ink);
 }
-.field input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.field input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
 .login-card .btn-gold { width: 100%; padding: 13px; }
-.error { color: #ff8a80; font-size: 0.9rem; margin-bottom: 14px; }
+.error { color: #c0392b; font-size: 0.9rem; margin-bottom: 14px; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 800px) {

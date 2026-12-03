@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import useLoad from "../hooks/useLoad";
+import { errorMessage } from "../services/api";
+import { getPortalToken, resetPortalToken } from "../services/clientsApi";
 import { listGalleries } from "../services/galleryApi";
 import { formatDate } from "./Galleries";
 
 export default function Clients() {
   const { data: galleries, loading, error } = useLoad(listGalleries);
   const [search, setSearch] = useState("");
+  const [copied, setCopied] = useState(null);
+  const [actionError, setActionError] = useState("");
 
   // Group the galleries by client (the API sends each gallery with its client).
   const byEmail = new Map();
@@ -21,6 +25,19 @@ export default function Clients() {
     .reverse()
     .filter((c) => !text || `${c.name} ${c.email} ${c.phone}`.toLowerCase().includes(text));
 
+  async function copyPortal(client, reset = false) {
+    if (reset && !window.confirm(`Make a new portal link for ${client.name}? The old link will stop working.`)) return;
+    setActionError("");
+    try {
+      const token = await (reset ? resetPortalToken(client.id) : getPortalToken(client.id));
+      await navigator.clipboard.writeText(`${window.location.origin}/portal/${token}`);
+      setCopied(client.id);
+      setTimeout(() => setCopied(null), 2500);
+    } catch (err) {
+      setActionError(errorMessage(err));
+    }
+  }
+
   return (
     <>
       <div className="page-head">
@@ -30,6 +47,7 @@ export default function Clients() {
 
       {loading && <p className="notice">Loading clients…</p>}
       {error && <p className="error">{error}</p>}
+      {actionError && <p className="error">{actionError}</p>}
 
       {galleries && byEmail.size === 0 && (
         <div className="empty">
@@ -52,8 +70,8 @@ export default function Clients() {
               <table className="table">
                 <thead>
                   <tr>
-                    <th>Client</th><th>Phone</th><th>Galleries</th>
-                    <th>Submitted</th><th>Latest gallery</th><th>Client since</th>
+                    <th>Client</th><th>Phone</th><th>Galleries</th><th>Submitted</th>
+                    <th>Latest gallery</th><th>Client since</th><th>Client portal</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -68,6 +86,12 @@ export default function Clients() {
                         <td>{done}</td>
                         <td><Link to={`/admin/galleries/${latest.id}`} className="btn">{latest.title}</Link></td>
                         <td>{formatDate(c.galleries[0].created_at)}</td>
+                        <td>
+                          <button className="btn btn-gold" onClick={() => copyPortal(c)}>
+                            {copied === c.id ? "Link copied!" : "Copy portal link"}
+                          </button>{" "}
+                          <button className="btn" onClick={() => copyPortal(c, true)} title="Replace with a new link">Reset</button>
+                        </td>
                       </tr>
                     );
                   })}

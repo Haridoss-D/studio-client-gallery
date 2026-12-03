@@ -1,0 +1,2 @@
+# Keep Linux line endings so build.sh runs on Render
+*.sh text eol=lf

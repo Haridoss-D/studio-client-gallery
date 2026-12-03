@@ -1,0 +1,71 @@
+/* Logo and studio name — High Click Studio */
+/* Logo and studio name — text under the logo */
+.brand-lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-align: center;
+}
+
+.brand-lockup img {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.brand-lockup.lg img {
+    width: 80px;
+    height: 80px;
+}
+
+.brand-name {
+    font-family: var(--font-brand);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.95rem;
+    line-height: 1.15;
+}
+
+.brand-lockup.lg .brand-name {
+    font-size: 1.35rem;
+}
+
+.brand-tagline {
+    font-family: var(--font-brand);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.5rem;
+    opacity: 0.65;
+    margin-top: 2px;
+}
+
+.brand-lockup.lg .brand-tagline {
+    font-size: 0.62rem;
+}
+
+.brand-lockup.on-light {
+    color: var(--ink);
+}
+
+.brand-lockup.on-light img {
+    width: 64px;
+    height: 64px;
+}
+
+.brand-lockup.on-light .brand-name {
+    font-size: 1.25rem;
+}
+
+.brand-lockup.on-light .brand-tagline {
+    font-size: 0.6rem;
+}
+
+.client-brand {
+    display: flex;
+    justify-content: center;
+}

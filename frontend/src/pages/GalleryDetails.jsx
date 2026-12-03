@@ -65,7 +65,7 @@ export default function GalleryDetails() {
         <h1 className="page-title">{g.title}</h1>
         <span className={`badge badge-${statusClass[g.status]}`}>{statusLabel[g.status]}</span>
       </div>
-      {g.description && <p style={{ color: "rgba(242,239,233,.7)", marginBottom: 24 }}>{g.description}</p>}
+      {g.description && <p style={{ color: "var(--muted)", marginBottom: 24 }}>{g.description}</p>}
 
       <h2 className="section-title" style={{ marginTop: 0 }}>Private client link</h2>
       <div className="link-box">

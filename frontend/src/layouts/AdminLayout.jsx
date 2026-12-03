@@ -1,4 +1,5 @@
 import { Navigate, NavLink, Outlet } from "react-router-dom";
+import Brand from "../components/Brand";
 import { useAuth } from "../context/AuthContext";
 
 const links = [
@@ -19,7 +20,7 @@ export default function AdminLayout() {
   return (
     <div className="admin">
       <aside className="sidebar">
-        <div className="brand">Studio Frame</div>
+        <div className="brand"><Brand onLight /></div>
         {links.map(([to, label]) => (
           <NavLink key={to} to={to} end={to === "/admin"} className="nav-link">
             {label}

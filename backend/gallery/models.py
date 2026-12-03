@@ -15,6 +15,8 @@ class Client(models.Model):
     name = models.CharField(max_length=120)
     email = models.EmailField(unique=True)
     phone = models.CharField(max_length=30, blank=True)
+    # Secret key of this client's portal page. Created the first time the studio asks for it.
+    portal_token = models.CharField(max_length=64, unique=True, null=True, blank=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -23,6 +25,12 @@ class Client(models.Model):
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()  # one client per email address
         super().save(*args, **kwargs)
+
+    def ensure_portal_token(self):
+        if not self.portal_token:
+            self.portal_token = generate_token()
+            self.save(update_fields=["portal_token"])
+        return self.portal_token
 
     def __str__(self):
         return f"{self.name} <{self.email}>"
@@ -71,8 +79,36 @@ class Gallery(models.Model):
         return f"{self.title} ({self.client.name})"
 
 
+class StorageAccount(models.Model):
+    """
+    An extra Cloudinary account. The first account (from .env) is not stored here.
+    Only one account at a time receives new uploads (is_active).
+    """
+
+    name = models.CharField(max_length=80)
+    cloud_name = models.CharField(max_length=100, unique=True)
+    api_key = models.CharField(max_length=100)
+    api_secret_encrypted = models.TextField()  # never stored as plain text
+    is_active = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["is_active"], condition=models.Q(is_active=True), name="only_one_active_storage"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.name} ({self.cloud_name})"
+
+
 class Photo(models.Model):
     gallery = models.ForeignKey(Gallery, on_delete=models.CASCADE, related_name="photos")
+    # Which Cloudinary account holds this photo. Empty means the first account from .env.
+    storage = models.ForeignKey(
+        StorageAccount, null=True, blank=True, on_delete=models.PROTECT, related_name="photos"
+    )
     public_id = models.CharField(max_length=255, blank=True)  # Cloudinary ID, needed to delete the file later
     image_url = models.URLField(max_length=500)
     thumbnail_url = models.URLField(max_length=500, blank=True)

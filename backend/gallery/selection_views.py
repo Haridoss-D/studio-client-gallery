@@ -10,7 +10,7 @@ from django.utils.text import slugify
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from .cloud import signed_url
+from .cloud import photo_url
 from .models import Gallery, PhotoSelection
 from .serializers import GallerySerializer
 from .views import annotated_galleries
@@ -34,9 +34,9 @@ def selected_photos(request, gallery_id):
         {
             "id": s.photo.id,
             "filename": s.photo.filename,
-            "thumbnail": signed_url(s.photo.public_id, 600),
-            "preview": signed_url(s.photo.public_id, 2000),
-            "download": signed_url(s.photo.public_id, download=True),  # original quality
+            "thumbnail": photo_url(s.photo, 600),
+            "preview": photo_url(s.photo, 2000),
+            "download": photo_url(s.photo, download=True),  # original quality
             "selected_at": s.selected_at,
         }
         for s in chosen(gallery)
@@ -68,7 +68,7 @@ def selected_zip(request, gallery_id):
         with zipfile.ZipFile(archive_file, "w", zipfile.ZIP_STORED) as archive:
             for s in selections:
                 name = unique_name(s.photo.filename, used)
-                with requests.get(signed_url(s.photo.public_id), stream=True, timeout=60) as response:
+                with requests.get(photo_url(s.photo), stream=True, timeout=60) as response:
                     response.raise_for_status()
                     with archive.open(name, "w", force_zip64=True) as out:
                         for chunk in response.iter_content(256 * 1024):

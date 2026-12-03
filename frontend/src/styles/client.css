@@ -19,13 +19,13 @@
 @media (min-width: 700px) { .photo { margin-bottom: 14px; } }
 .photo img { display: block; width: 100%; cursor: zoom-in; transition: transform 0.5s; }
 .photo:hover img { transform: scale(1.03); }
-.photo.selected { outline: 3px solid var(--ink); outline-offset: -3px; }
+.photo.selected { outline: 3px solid var(--gold); outline-offset: -3px; }
 .pick {
   position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%;
   border: 0; font-size: 1.2rem; cursor: pointer; background: rgba(255, 255, 255, 0.85); color: var(--ink);
   backdrop-filter: blur(6px); transition: background 0.2s;
 }
-.photo.selected .pick { background: var(--ink); color: #fff; }
+.photo.selected .pick { background: var(--gold); color: #000; }
 .pick:disabled { cursor: default; }
 
 .client-bar {
@@ -35,7 +35,7 @@
 }
 .count { font-family: var(--font-serif); font-size: 2rem; line-height: 1; }
 .count span { font-family: var(--font-sans); font-size: 0.85rem; color: var(--muted); }
-.submit-btn { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 13px 26px; cursor: pointer; font-size: 0.92rem; }
+.submit-btn { background: var(--gold); color: #000; font-weight: 500; border: 0; border-radius: 999px; padding: 13px 26px; cursor: pointer; font-size: 0.92rem; }
 .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .ghost { background: transparent; border: 1px solid #cfc9bd; border-radius: 999px; padding: 13px 22px; cursor: pointer; }
 
@@ -51,7 +51,7 @@
 .lightbox-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; font-size: 0.9rem; }
 .lightbox-tools { display: flex; gap: 10px; align-items: center; }
 .lightbox-tools button { background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
-.lightbox-tools button.on { background: #fff; color: #000; }
+.lightbox-tools button.on { background: var(--gold); border-color: var(--gold); color: #000; }
 .lightbox-stage { flex: 1; overflow: auto; display: flex; }
 .lightbox-stage img { margin: auto; max-width: 100%; max-height: calc(100vh - 70px); object-fit: contain; cursor: zoom-in; }
 .lightbox-stage img.zoomed { max-width: none; max-height: none; width: 200%; cursor: zoom-out; }

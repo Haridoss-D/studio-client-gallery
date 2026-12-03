@@ -49,7 +49,7 @@ export default function SelectedGallery() {
         <h1 className="page-title">{g.title}</h1>
         <span className={`badge badge-${status.cls}`}>{status.label}</span>
       </div>
-      <p style={{ color: "rgba(242,239,233,.65)" }}>
+      <p style={{ color: "var(--muted)" }}>
         {g.client.name} · {photos.length} of {g.photo_count} photos selected (limit {g.selection_limit})
         {g.submitted_at && ` · submitted ${new Date(g.submitted_at).toLocaleString()}`}
       </p>

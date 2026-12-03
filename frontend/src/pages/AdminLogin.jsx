@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
+import Brand from "../components/Brand";
 import { useAuth } from "../context/AuthContext";
 
 export default function AdminLogin() {
@@ -28,7 +29,7 @@ export default function AdminLogin() {
   return (
     <div className="login-page">
       <form className="login-card" onSubmit={handleSubmit}>
-        <h1>Studio Frame</h1>
+        <div style={{ marginBottom: 24 }}><Brand size="lg" onLight /></div>
         <p>Sign in to manage your client galleries.</p>
         <label className="field">
           Username

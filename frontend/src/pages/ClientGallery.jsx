@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
+import Brand from "../components/Brand";
 import Lightbox from "../components/Lightbox";
 import { clientError, loadGallery, setSelected, submitSelection } from "../services/clientApi";
 import { formatDate } from "./Galleries";
@@ -67,7 +68,7 @@ export default function ClientGallery() {
   return (
     <div className="client">
       <header className="client-header">
-        <p className="client-logo">Studio Frame</p>
+        <div className="client-brand"><Brand onLight /></div>
         <h1>{g.title}</h1>
         <p className="client-sub">
           Prepared for {g.client_name}
